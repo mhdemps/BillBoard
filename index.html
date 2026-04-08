@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Billboard</title>
+    <link rel="preconnect" href="https://api.are.na" />
+    <link rel="preconnect" href="https://images.are.na" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app" class="app" aria-live="polite">
+      <header class="top">
+        <div class="brand">
+          <span class="brand__label">Channel</span>
+          <h1 class="brand__title" id="channel-title">…</h1>
+        </div>
+        <div class="top__actions">
+          <button type="button" class="btn btn--ghost" id="btn-refresh" title="Reload from Are.na">
+            Refresh
+          </button>
+          <a class="btn btn--primary" id="arena-link" href="https://www.are.na" target="_blank" rel="noopener noreferrer">
+            Add blocks on Are.na
+          </a>
+        </div>
+      </header>
+
+      <main class="stage" id="stage">
+        <div class="stage__slide" id="slide">
+          <div class="stage__bg" id="slide-bg" aria-hidden="true"></div>
+          <div class="stage__inner">
+            <p class="stage__kind" id="slide-kind"></p>
+            <h2 class="stage__headline" id="slide-headline"></h2>
+            <p class="stage__body" id="slide-body"></p>
+            <a class="stage__link" id="slide-link" href="#" target="_blank" rel="noopener noreferrer" hidden></a>
+          </div>
+        </div>
+        <div class="stage__empty" id="stage-empty" hidden>
+          <p>No blocks in this channel yet.</p>
+          <p class="stage__empty__hint">Open the channel on Are.na and add text, links, or images—they appear here automatically.</p>
+        </div>
+      </main>
+
+      <footer class="rail">
+        <div class="rail__controls">
+          <button type="button" class="iconbtn" id="btn-prev" aria-label="Previous slide">←</button>
+          <button type="button" class="iconbtn" id="btn-pause" aria-label="Pause rotation">Pause</button>
+          <button type="button" class="iconbtn" id="btn-next" aria-label="Next slide">→</button>
+        </div>
+        <div class="rail__progress">
+          <div class="rail__bar" id="progress-bar"></div>
+        </div>
+        <p class="rail__meta" id="slide-meta"></p>
+      </footer>
+
+      <div class="toast toast--error" id="toast-error" role="status" hidden></div>
+    </div>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
